@@ -93,3 +93,9 @@ button,.card,.chip,[data-m],[data-d]{touch-action:manipulation;-webkit-tap-highl
 .ir .n{flex:0 0 28px;text-align:center;font-size:12px;color:var(--mut)}
 .ir .ib{flex:0 0 44px;height:44px;border:0;background:transparent;color:var(--dn);font-size:20px;cursor:pointer;border-radius:12px}
 .ir .ib[data-fav]{color:#e5a800}
+
+.creditw{text-align:center;padding:6px 0 120px}
+.credit{display:inline-flex;flex-direction:column;align-items:center;gap:2px;padding:14px 30px;border-radius:20px;background:rgba(10,30,70,.82);border:1px solid rgba(255,215,106,.55);box-shadow:0 0 30px rgba(212,175,90,.12) inset,0 8px 22px rgba(15,45,90,.2)}
+.credit img{width:40px;height:40px;margin-bottom:6px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35))}
+.credit .cl{font-size:11px;letter-spacing:1px;color:#b8c8dd;font-weight:700}
+.credit .cn{font-size:21px;font-weight:900;direction:ltr;letter-spacing:1.5px;background:linear-gradient(90deg,#f0d58a,#fff,#d4af5a,#f0d58a);-webkit-background-clip:text;background-clip:text;color:transparent}
