@@ -289,28 +289,40 @@ const IB=[
 mk('ibt',`<div class="vh"><h2>الابتهالات والتواشيح</h2></div><div id="ibl"></div><div class="foot">لا نستضيف أي ملف صوتي. التشغيل مباشر من archive.org من مصدره الأصلي، والحقوق لأصحابها. جميع المقاطع صوت فقط. </div>`);
 function ibt(){showView('ibt','more');let g='',h='';IB.forEach((x,i)=>{const t=x[0]+' · '+x[1];if(t!=g){g=t;h+=`<h3 style="margin:16px 4px 6px;color:var(--dn)">${x[0]} · ${x[1]}</h3>`}
  const link=x[3]=='yt'?'https://www.youtube.com/watch?v='+x[4]:'https://archive.org/details/'+x[4];
- h+=`<div class="card" style="padding:12px;margin-bottom:10px"><div style="font-weight:800;color:var(--dn)">${x[2]}</div><div style="margin:6px 0 8px;font-size:13px;color:var(--mut)">${x[1]}</div><div class="ibp" data-ib="${i}"><button class="sm2 gold" data-ibp="${i}">▶ تشغيل</button> <a class="sm2" href="${link}" target="_blank" rel="noopener" style="text-decoration:none">المصدر ↗</a></div></div>`});$('ibl').innerHTML=h}
+ h+=`<div class="card" style="padding:12px;margin-bottom:10px"><div style="font-weight:800;color:var(--dn)">${x[2]}</div><div style="margin:6px 0 8px;font-size:13px;color:var(--mut)">${x[1]}</div><div class="ibp" data-ib="${i}"><button class="sm2 gold" data-ibp="${i}">▶ تشغيل</button> <a class="sm2" href="${link}" target="_blank" rel="noopener" style="text-decoration:none">المصدر ↗</a></div></div>`});$('ibl').innerHTML=`<div class="card" style="padding:12px;margin-bottom:10px"><div style="font-weight:800;color:var(--dn)">♥ المفضلة (<span id="ibfn">${AR(favs().length)}</span>)</div><div style="margin:6px 0 8px;font-size:13px;color:var(--mut)">المقاطع التي حفظتها، محفوظة على جهازك فقط</div><div class="ibp"><button class="sm2 gold" data-ibfav="1">▶ فتح المفضلة</button></div></div>`+h}
 const iaA=new Audio();iaA.preload='none';let iaCur=null;
 const fmt=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
-function iaUI(box,id,tr){const U=`https://archive.org/download/${id}/`;let k=-1,lim=30,fq='';
- const nm=t=>t.replace(/\.mp3$/i,'').replace(/_/g,' ').trim();
+const FK='sk_ibfav',favs=()=>{try{return JSON.parse(localStorage.getItem(FK)||'[]')}catch(e){return[]}},favSet=l=>localStorage.setItem(FK,JSON.stringify(l)),fkey=t=>t.id+'|'+t.f,isFav=t=>favs().some(x=>x.id==t.id&&x.f==t.f);
+const urlOf=t=>`https://archive.org/download/${t.id}/${encodeURIComponent(t.f)}`;
+const nm=t=>t.f.replace(/\.mp3$/i,'').replace(/_/g,' ').trim();
+async function dl(t,btn){const u=urlOf(t),old=btn.textContent;btn.textContent='…';
+ try{const r=await fetch(u);if(!r.ok)throw 0;const len=+r.headers.get('content-length')||0;if(len>150e6){window.open(u,'_blank');btn.textContent=old;return}
+  const rd=r.body.getReader(),ch=[];let got=0;for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;if(len)btn.textContent=Math.round(got/len*100)+'%'}
+  const url=URL.createObjectURL(new Blob(ch,{type:'audio/mpeg'})),a=document.createElement('a');a.href=url;a.download=nm(t)+'.mp3';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);btn.textContent='✓'}
+ catch(err){window.open(u,'_blank');btn.textContent=old}
+ setTimeout(()=>{btn.textContent=old},2500)}
+function iaUI(box,tr){let k=-1,lim=30,fq='';
  box.innerHTML=`<div class="iap"><div class="iat">اختر مقطعًا للتشغيل</div><input type="range" class="iar" min="0" max="1000" value="0"><div class="iat2"><span class="ia1">0:00</span><span class="ia2">0:00</span></div><div class="iac"><button class="sm2" data-ia="prev">⏮</button><button class="sm2 gold" data-ia="pp">▶</button><button class="sm2" data-ia="next">⏭</button></div>${tr.length>8?'<input class="iaq" placeholder="ابحث في '+AR(tr.length)+' مقطعًا">':''}<div class="ial"></div><button class="iam" data-ia="more" style="display:none"></button></div>`;
  const q=s=>box.querySelector(s),pp=q('[data-ia=pp]');
  const list=()=>{const f=normA(fq),idx=tr.map((t,i)=>i).filter(i=>!f||normA(nm(tr[i])).includes(f));const sh=idx.slice(0,lim);
-  q('.ial').innerHTML=sh.map(i=>`<button data-iat="${i}" class="${i==k?'on':''}"><span class="n">${AR(i+1)}</span><span>${nm(tr[i])}</span></button>`).join('')||'<p style="padding:10px;color:var(--mut)">لا نتائج</p>';
+  q('.ial').innerHTML=sh.map(i=>`<div class="ir ${i==k?'on':''}"><button class="it" data-iat="${i}"><span class="n">${AR(i+1)}</span><span>${nm(tr[i])}</span></button><button class="ib" data-fav="${i}" title="المفضلة">${isFav(tr[i])?'♥':'♡'}</button><button class="ib" data-dl="${i}" title="تحميل">⬇</button></div>`).join('')||'<p style="padding:10px;color:var(--mut)">لا نتائج</p>';
   const m=q('.iam');m.style.display=idx.length>lim?'block':'none';m.textContent='عرض المزيد ('+AR(idx.length-lim)+' متبقية)'};
- const play=i=>{k=(i+tr.length)%tr.length;iaCur=box;iaA.src=U+encodeURIComponent(tr[k]);iaA.play().catch(()=>{q('.iat').textContent='تعذر تشغيل هذا الملف'});q('.iat').textContent=nm(tr[k]);if(k>=lim)lim=k+1;list();const on=q('.ial .on');on&&on.scrollIntoView&&on.scrollIntoView({block:'nearest'})};
+ const play=i=>{k=(i+tr.length)%tr.length;iaCur=box;iaA.src=urlOf(tr[k]);iaA.play().catch(()=>{q('.iat').textContent='تعذر تشغيل هذا الملف'});q('.iat').textContent=nm(tr[k]);if(k>=lim)lim=k+1;list();const on=q('.ial .on');on&&on.scrollIntoView&&on.scrollIntoView({block:'nearest'})};
  box._next=()=>play(k+1);
- box.onclick=e=>{const b=e.target.closest('[data-ia],[data-iat]');if(!b)return;if(b.dataset.iat!=null)return play(+b.dataset.iat);const c=b.dataset.ia;if(c=='prev')play(k<0?0:k-1);else if(c=='next')play(k+1);else if(c=='more'){lim+=40;list()}else{if(iaCur!==box||!iaA.src)play(Math.max(k,0));else iaA.paused?iaA.play():iaA.pause()}};
+ box.onclick=e=>{const b=e.target.closest('[data-ia],[data-iat],[data-fav],[data-dl]');if(!b)return;
+  if(b.dataset.iat!=null)return play(+b.dataset.iat);
+  if(b.dataset.fav!=null){const t=tr[+b.dataset.fav],l=favs(),j=l.findIndex(x=>x.id==t.id&&x.f==t.f);if(j>=0)l.splice(j,1);else l.push(t);favSet(l);b.textContent=j>=0?'♡':'♥';const c=document.getElementById('ibfn');c&&(c.textContent=AR(l.length));return}
+  if(b.dataset.dl!=null)return dl(tr[+b.dataset.dl],b);
+  const c=b.dataset.ia;if(c=='prev')play(k<0?0:k-1);else if(c=='next')play(k+1);else if(c=='more'){lim+=40;list()}else{if(iaCur!==box||!iaA.src)play(Math.max(k,0));else iaA.paused?iaA.play():iaA.pause()}};
  const sq=q('.iaq');if(sq)sq.oninput=e=>{fq=e.target.value.trim();lim=30;list()};
  q('.iar').oninput=e=>{if(iaCur===box&&iaA.duration)iaA.currentTime=iaA.duration*e.target.value/1000};
  box._sync=()=>{pp.textContent=(iaCur===box&&!iaA.paused)?'⏸':'▶';q('.iar').value=iaCur===box&&iaA.duration?iaA.currentTime/iaA.duration*1000:0;q('.ia1').textContent=iaCur===box?fmt(iaA.currentTime):'0:00';q('.ia2').textContent=iaCur===box?fmt(iaA.duration):'0:00'};
  list()}
 ['timeupdate','play','pause','loadedmetadata'].forEach(ev=>iaA.addEventListener(ev,()=>iaCur&&iaCur._sync&&iaCur._sync()));
 iaA.addEventListener('ended',()=>iaCur&&iaCur._next&&iaCur._next());
-document.addEventListener('click',e=>{const b=e.target.closest('[data-ibp]');if(!b)return;const x=IB[+b.dataset.ibp],p=b.parentNode;
+document.addEventListener('click',e=>{const fb=e.target.closest('[data-ibfav]');if(fb){const l=favs();if(!l.length){fb.textContent='لا توجد مقاطع محفوظة بعد، اضغط ♡ بجانب أي مقطع';return}const box=document.createElement('div');fb.parentNode.parentNode.insertBefore(box,fb.parentNode);iaUI(box,l);fb.remove();return}const b=e.target.closest('[data-ibp]');if(!b)return;const x=IB[+b.dataset.ibp],p=b.parentNode;
  if(x[3]=='yt'){p.insertAdjacentHTML('beforebegin',`<iframe src="https://www.youtube-nocookie.com/embed/${x[4]}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen style="width:100%;height:210px;border:0;border-radius:14px;margin-bottom:8px"></iframe>`);b.remove();return}
  b.textContent='جارٍ التحميل...';const box=document.createElement('div');p.parentNode.insertBefore(box,p);
- fetch('https://archive.org/metadata/'+x[4]).then(r=>r.json()).then(d=>{const tr=(d.files||[]).filter(f=>/\.mp3$/i.test(f.name)&&f.source!='derivative'||/\.mp3$/i.test(f.name)).map(f=>f.name);const u=[...new Set(tr)];if(!u.length)throw 0;iaUI(box,x[4],u);b.remove()}).catch(()=>{b.textContent='تعذر التحميل، افتح المصدر';box.remove()})});
+ fetch('https://archive.org/metadata/'+x[4]).then(r=>r.json()).then(d=>{const tr=(d.files||[]).filter(f=>/\.mp3$/i.test(f.name)&&f.source!='derivative'||/\.mp3$/i.test(f.name)).map(f=>f.name);const u=[...new Set(tr)];if(!u.length)throw 0;iaUI(box,u.map(f=>({id:x[4],f})));b.remove()}).catch(()=>{b.textContent='تعذر التحميل، افتح المصدر';box.remove()})});
 window.ibt=ibt;if(location.hash=='#ibt')ibt();
 })();
