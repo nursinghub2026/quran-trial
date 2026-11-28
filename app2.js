@@ -279,15 +279,20 @@ function ibt(){showView('ibt','more');let g='',h='';IB.forEach((x,i)=>{const t=x
  h+=`<div class="card" style="padding:12px;margin-bottom:10px"><div style="font-weight:800;color:var(--dn)">${x[2]}</div><div style="font-size:12px;color:var(--mut);margin:4px 0 8px">${x[5]} <span class="gr" style="display:inline-flex"><span>${x[6]}</span></span></div><div class="ibp" data-ib="${i}"><button class="sm2 gold" data-ibp="${i}">▶ تشغيل</button> <a class="sm2" href="${link}" target="_blank" rel="noopener" style="text-decoration:none">المصدر ↗</a></div></div>`});$('ibl').innerHTML=h}
 const iaA=new Audio();iaA.preload='none';let iaCur=null;
 const fmt=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
-function iaUI(box,id,tr){const U=`https://archive.org/download/${id}/`;let k=0;
- box.innerHTML=`<div class="iap"><div class="iat"></div><input type="range" class="iar" min="0" max="1000" value="0"><div class="iat2"><span class="ia1">0:00</span><span class="ia2">0:00</span></div><div class="iac"><button class="sm2" data-ia="prev">⏮</button><button class="sm2 gold" data-ia="pp">▶</button><button class="sm2" data-ia="next">⏭</button></div><div class="ial">${tr.map((t,i)=>`<button data-iat="${i}">${AR(i+1)}. ${t.replace(/\.mp3$/i,'')}</button>`).join('')}</div></div>`;
+function iaUI(box,id,tr){const U=`https://archive.org/download/${id}/`;let k=-1,lim=30,fq='';
+ const nm=t=>t.replace(/\.mp3$/i,'').replace(/_/g,' ').trim();
+ box.innerHTML=`<div class="iap"><div class="iat">اختر مقطعًا للتشغيل</div><input type="range" class="iar" min="0" max="1000" value="0"><div class="iat2"><span class="ia1">0:00</span><span class="ia2">0:00</span></div><div class="iac"><button class="sm2" data-ia="prev">⏮</button><button class="sm2 gold" data-ia="pp">▶</button><button class="sm2" data-ia="next">⏭</button></div>${tr.length>8?'<input class="iaq" placeholder="ابحث في '+AR(tr.length)+' مقطعًا">':''}<div class="ial"></div><button class="iam" data-ia="more" style="display:none"></button></div>`;
  const q=s=>box.querySelector(s),pp=q('[data-ia=pp]');
- const play=i=>{k=(i+tr.length)%tr.length;iaCur=box;iaA.src=U+encodeURIComponent(tr[k]);iaA.play().catch(()=>{q('.iat').textContent='تعذر تشغيل هذا الملف'});q('.iat').textContent=tr[k].replace(/\.mp3$/i,'');box.querySelectorAll('.ial button').forEach((b,j)=>b.classList.toggle('on',j==k))};
- box._play=play;box._k=()=>k;box._next=()=>play(k+1);
- box.onclick=e=>{const b=e.target.closest('[data-ia],[data-iat]');if(!b)return;if(b.dataset.iat!=null)return play(+b.dataset.iat);const c=b.dataset.ia;if(c=='prev')play(k-1);else if(c=='next')play(k+1);else{if(iaCur!==box||!iaA.src)play(k);else iaA.paused?iaA.play():iaA.pause()}};
+ const list=()=>{const f=normA(fq),idx=tr.map((t,i)=>i).filter(i=>!f||normA(nm(tr[i])).includes(f));const sh=idx.slice(0,lim);
+  q('.ial').innerHTML=sh.map(i=>`<button data-iat="${i}" class="${i==k?'on':''}"><span class="n">${AR(i+1)}</span><span>${nm(tr[i])}</span></button>`).join('')||'<p style="padding:10px;color:var(--mut)">لا نتائج</p>';
+  const m=q('.iam');m.style.display=idx.length>lim?'block':'none';m.textContent='عرض المزيد ('+AR(idx.length-lim)+' متبقية)'};
+ const play=i=>{k=(i+tr.length)%tr.length;iaCur=box;iaA.src=U+encodeURIComponent(tr[k]);iaA.play().catch(()=>{q('.iat').textContent='تعذر تشغيل هذا الملف'});q('.iat').textContent=nm(tr[k]);if(k>=lim)lim=k+1;list();const on=q('.ial .on');on&&on.scrollIntoView&&on.scrollIntoView({block:'nearest'})};
+ box._next=()=>play(k+1);
+ box.onclick=e=>{const b=e.target.closest('[data-ia],[data-iat]');if(!b)return;if(b.dataset.iat!=null)return play(+b.dataset.iat);const c=b.dataset.ia;if(c=='prev')play(k<0?0:k-1);else if(c=='next')play(k+1);else if(c=='more'){lim+=40;list()}else{if(iaCur!==box||!iaA.src)play(Math.max(k,0));else iaA.paused?iaA.play():iaA.pause()}};
+ const sq=q('.iaq');if(sq)sq.oninput=e=>{fq=e.target.value.trim();lim=30;list()};
  q('.iar').oninput=e=>{if(iaCur===box&&iaA.duration)iaA.currentTime=iaA.duration*e.target.value/1000};
  box._sync=()=>{pp.textContent=(iaCur===box&&!iaA.paused)?'⏸':'▶';q('.iar').value=iaCur===box&&iaA.duration?iaA.currentTime/iaA.duration*1000:0;q('.ia1').textContent=iaCur===box?fmt(iaA.currentTime):'0:00';q('.ia2').textContent=iaCur===box?fmt(iaA.duration):'0:00'};
- play(0)}
+ list()}
 ['timeupdate','play','pause','loadedmetadata'].forEach(ev=>iaA.addEventListener(ev,()=>iaCur&&iaCur._sync&&iaCur._sync()));
 iaA.addEventListener('ended',()=>iaCur&&iaCur._next&&iaCur._next());
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ibp]');if(!b)return;const x=IB[+b.dataset.ibp],p=b.parentNode;

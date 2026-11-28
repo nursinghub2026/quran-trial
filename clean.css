@@ -76,3 +76,12 @@ button,.card,.chip,[data-m],[data-d]{touch-action:manipulation;-webkit-tap-highl
 .sr{margin:0 0 12px;padding:14px 16px;cursor:pointer}
 .sr .srcl{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
 .view.on{padding-bottom:130px}
+
+.iap{margin:10px 0 0}
+.iaq{width:100%;box-sizing:border-box;margin:6px 0;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.12);color:var(--dn);font:inherit;font-size:15px}
+.ial{max-height:340px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:grid;gap:4px}
+.ial button{display:flex;align-items:center;gap:10px;line-height:1.6}
+.ial .n{flex:0 0 30px;text-align:center;font-size:12px;color:var(--mut)}
+.ial button.on{background:rgba(242,180,0,.25);font-weight:800;outline:1px solid rgba(242,180,0,.6)}
+.iam{width:100%;margin-top:6px;padding:10px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--dn);font:inherit;cursor:pointer}
+.iac .sm2{min-width:52px;min-height:44px;font-size:18px}
