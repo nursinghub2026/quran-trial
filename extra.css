@@ -23,3 +23,5 @@
 .tt.g{padding:10px 12px 0}.tt.g button{font-size:13px;padding:5px 12px}
 .tt.src button{font-size:13px}
 @media(max-width:380px){.dock button{font-size:9.5px}}
+
+.hno{font-size:12px;font-weight:800;color:var(--gold2,#b8860b);margin-bottom:4px}.dk .hx{font-size:21px;line-height:2.2}.gr{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.gr span{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--glass);border:1px solid var(--cardbd);color:var(--dn)}.gr b{color:var(--gold2,#8a6400)}

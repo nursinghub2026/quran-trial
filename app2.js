@@ -155,14 +155,45 @@ dock.innerHTML=`<button data-d="home" class="on">${I("M12 3 2 12h3v8h5v-5h4v5h5v
 <button data-d="adhkar">${I("M12 2l2.4 6.6L21 9l-5 4.4L17.5 20 12 16.5 6.5 20 8 13.4 3 9l6.6-.4z")}<span>الأذكار</span></button>
 <button data-d="wird">${I("M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14zM9.5 18.5 6.8 15.8l1.4-1.4 1.3 1.3 3.5-3.5 1.4 1.4z")}<span>الورد</span></button>
 <button data-d="more">${I("M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z")}<span>المزيد</span></button>`;
-const mm=document.createElement('div');mm.className='sheet';mm.id='msheet';mm.innerHTML='<div class="sh1"><b>المزيد</b><button class="x" id="mx">✕</button></div><div class="menu" style="padding:6px 16px calc(18px + env(safe-area-inset-bottom))"><button data-m="listen"><span style="font-size:22px">🎧</span><span>الاستماع للقرآن<small>قراء متعددون</small></span></button><button data-m="bm"><span style="font-size:22px">🔖</span><span>العلامات<small>الآيات المحفوظة</small></span></button><button data-m="pray"><span style="font-size:22px">🕌</span><span>مواقيت الصلاة والقبلة<small>الهيئة المصرية العامة للمساحة</small></span></button></div>';document.body.appendChild(mm);
+const mm=document.createElement('div');mm.className='sheet';mm.id='msheet';mm.innerHTML='<div class="sh1"><b>المزيد</b><button class="x" id="mx">✕</button></div><div class="menu" style="padding:6px 16px calc(18px + env(safe-area-inset-bottom))"><button data-m="listen"><span style="font-size:22px">🎧</span><span>الاستماع للقرآن<small>قراء متعددون</small></span></button><button data-m="hadith"><span style="font-size:22px">📜</span><span>الأحاديث النبوية<small>الكتب الستة والموطأ والأربعون</small></span></button><button data-m="bm"><span style="font-size:22px">🔖</span><span>العلامات<small>الآيات المحفوظة</small></span></button><button data-m="pray"><span style="font-size:22px">🕌</span><span>مواقيت الصلاة والقبلة<small>الهيئة المصرية العامة للمساحة</small></span></button></div>';document.body.appendChild(mm);
 const closeM=()=>{mm.classList.remove('on');$('shade').classList.remove('on')};
 $('mx').onclick=closeM;
-mm.onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;closeM();const m=b.dataset.m;if(m=='listen')$('player').classList.add('on');else if(m=='bm')home('bm');else if(m=='pray')pray()};
+mm.onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;closeM();const m=b.dataset.m;if(m=='listen')$('player').classList.add('on');else if(m=='bm')home('bm');else if(m=='pray')pray();else if(m=='hadith')hadith()};
 dock.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset.d;
  if(d=='home')home();else if(d=='read'){hideX();const l=L('last',[1,1]);open_(l[0],l[1])}
  else if(d=='adhkar')showView('adhkar','adhkar');else if(d=='wird')wird();
  else if(d=='more'){mm.classList.add('on');$('shade').classList.add('on')}};
 $('shade').addEventListener('click',closeM);
 if(location.hash=='#adhkar')showView('adhkar','adhkar');
+
+/* ---------- hadith ---------- */
+const HSRC='مصدر النص: مجموعة hadith-api (github.com/fawazahmed0/hadith-api) عن موقع sunnah.com. الأبواب بترتيب الكتاب نفسه كما وردت في المصدر. الدرجات منسوبة لأصحابها.';
+let HB=null,HC=null,HL=[],hShown=0;
+function loadHD(){return window.HD?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='hadith/index.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+mk('hadith',`<div class="vh"><h2>الأحاديث النبوية</h2></div><div class="grid" id="hbk"><p style="padding:20px;color:var(--mut)">جارٍ التحميل...</p></div><div class="foot">${HSRC}</div>`);
+mk('hbook',`<div class="vh"><button class="sm2" id="hb1">→ رجوع</button><h2 id="hbt"></h2></div><div class="card search"><span>🔍</span><input id="hbq" placeholder="ابحث في أبواب الكتاب" autocomplete="off"></div><div class="grid" id="hsc"></div><div class="foot">${HSRC}</div>`);
+mk('hlist',`<div class="vh"><button class="sm2" id="hl1">→ رجوع</button><h2 id="hlt" style="font-size:17px"></h2></div><div class="card search"><span>🔍</span><input id="hlq" placeholder="ابحث برقم الحديث أو بكلمة من نصه" autocomplete="off"></div><div id="hll"></div><div class="foot">${HSRC}</div>`);
+function hadith(){showView('hadith','more');loadHD().then(()=>{$('hbk').innerHTML=HD.map(b=>`<div class="s card" data-hb="${b.k}"><div class="no"><span>${AR(b.c)}</span></div><div><div class="nm" style="font-size:19px;font-family:Cairo">${b.n}</div><div class="sb">${b.a} · ${b.s.length>1?AR(b.s.length)+" كتابًا":"كتاب واحد"}</div></div></div>`).join('')}).catch(()=>{$('hbk').textContent='تعذر التحميل، تأكد من الاتصال.'})}
+function hbook(k){HB=HD.find(b=>b.k==k);showView('hbook','more');$('hbt').textContent=HB.n;$('hbq').value='';hsc()}
+function hsc(){const q=$('hbq').value.trim().toLowerCase();$('hsc').innerHTML=HB.s.slice().sort((a,b)=>a[0]-b[0]).filter(x=>!q||x[1].toLowerCase().includes(q)||String(x[0])==q).map(x=>`<div class="s card" data-hs="${x[0]}"><div class="no"><span>${AR(x[0])}</span></div><div><div class="nm" style="font-size:16px;font-family:Cairo;direction:ltr;text-align:left">${x[1]}</div><div class="sb">${AR(x[2])} حديثًا</div></div></div>`).join('')||'<p style="padding:20px;color:var(--mut)">لا نتائج. أسماء الأبواب في المصدر بالإنجليزية.</p>'}
+function hsec(s){HC=HB.s.find(x=>x[0]==s);showView('hlist','more');$('hlt').textContent=HB.n+' · '+HC[1];$('hlt').style.direction='ltr';$('hll').textContent='جارٍ التحميل...';$('hlq').value='';
+ fetch('hadith/'+HB.k+'/'+s+'.json').then(r=>r.json()).then(a=>{HL=a;hShown=0;hrender()}).catch(()=>{$('hll').textContent='تعذر التحميل، تأكد من الاتصال.'})}
+function hrender(more){const q=normA($('hlq').value.trim());let L=HL;if(q)L=HL.filter(h=>String(h[0])==q||normA(h[1]).includes(q));if(!more)hShown=0;const n=Math.min(L.length,hShown+40);
+ const part=L.slice(hShown,n).map(h=>{const gr=h[2].length?'<div class="gr">'+h[2].map(g=>`<span>${g[0]}: <b>${g[1]}</b></span>`).join('')+'</div>':'';return `<div class="card dk" data-hn="${h[0]}"><div class="hno">حديث رقم ${AR(h[0])}</div><div class="tx hx">${h[1]}</div>${gr}<div class="row"><button class="sm2" data-hcard="${h[0]}">🖼 تحميل كبطاقة</button><button class="sm2" data-hcopy="${h[0]}">نسخ</button></div><div class="srcl">${HB.n} · ${HB.a} · ${HC[1]} · رقم ${AR(h[0])}</div></div>`}).join('');
+ if(!more)$('hll').innerHTML='';$('hll').insertAdjacentHTML('beforeend',part);hShown=n;
+ const old=document.getElementById('hmore');if(old)old.remove();
+ if(n<L.length)$('hll').insertAdjacentHTML('beforeend',`<button class="sm2" id="hmore" style="display:block;margin:10px auto">عرض المزيد (${AR(L.length-n)})</button>`);else if(!L.length)$('hll').textContent='لا نتائج.'}
+function hfind(n){return HL.find(h=>String(h[0])==n)}
+document.addEventListener('click',e=>{const t=e.target;let x;
+ if(x=t.closest('[data-hb]')){hbook(x.dataset.hb);return}
+ if(x=t.closest('[data-hs]')){hsec(+x.dataset.hs);return}
+ if(t.closest('#hb1')){hadith();return}
+ if(t.closest('#hl1')){showView('hbook','more');return}
+ if(t.closest('#hmore')){hrender(true);return}
+ if(x=t.closest('[data-hcopy]')){const h=hfind(x.dataset.hcopy);navigator.clipboard&&navigator.clipboard.writeText(h[1]+'\n\n— '+HB.n+' · '+HB.a+' · رقم '+AR(h[0])+(h[2].length?'\n'+h[2].map(g=>g[0]+': '+g[1]).join(' | '):''));x.textContent='تم النسخ';setTimeout(()=>x.textContent='نسخ',1200);return}
+ if(x=t.closest('[data-hcard]')){const h=hfind(x.dataset.hcard);cardModal(h[1],HB.n+' · رقم '+AR(h[0]),HB.n+' · '+HB.a+(h[2].length?' · '+h[2][0][0]+': '+h[2][0][1]:'')+' · hadith-api');return}
+});
+$('hbq').oninput=hsc;$('hlq').oninput=()=>hrender(false);
+window.hadith=hadith;window.hbook=hbook;window.hsec=hsec;
+if(location.hash=='#hadith')hadith();
 })();
