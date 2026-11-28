@@ -1,0 +1,68 @@
+/* ===== calm / clean pass ===== */
+:root{--cardbg:rgba(255,255,255,.62);--cardbd:rgba(255,255,255,.75);--line:rgba(11,42,77,.10);--glass:rgba(255,255,255,.55);--shadow:0 6px 20px rgba(15,45,90,.09)}
+body.fd[data-theme=dark]{--cardbg:rgba(18,34,62,.78);--cardbd:rgba(255,255,255,.10);--line:rgba(255,255,255,.10);--glass:rgba(255,255,255,.07);--shadow:0 8px 24px rgba(0,0,0,.35)}
+body{padding:76px 0 150px;font-size:16px}
+.fd .sk-c{opacity:.35}.fd .fd-sky .sk-s{opacity:0}
+/* header */
+.nav{height:60px;background:rgba(255,255,255,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.5);box-shadow:none}
+.fd[data-theme=dark] .nav{background:rgba(8,18,38,.7);border-bottom-color:rgba(255,255,255,.08)}
+.brand b{font-size:18px;letter-spacing:.14em}.brand small{display:none}
+.ibtn{width:40px;height:40px;border-radius:13px;box-shadow:none;background:rgba(255,255,255,.6)}
+.fd[data-theme=dark] .ibtn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)}
+.fd .nav .fd-tg{width:52px;height:30px}.fd .fd-tg .tg-kn{width:22px;height:22px;top:3px;left:3px}.fd[data-theme=dark] .fd-tg .tg-kn{left:26px}
+/* cards */
+.card{border-radius:20px;background:var(--cardbg);border:1px solid var(--cardbd);box-shadow:var(--shadow);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.fd[data-theme=dark] .card{box-shadow:var(--shadow)}
+.view,.wrap{padding:0 16px}.reader{padding:0 16px}
+.vh{padding:10px 0 14px}.vh h2{font-size:20px;font-weight:800}
+.grid{gap:12px}
+.s{padding:12px 14px;border-radius:18px}
+.s .nm{font-size:24px;line-height:1.6}.s .sb{font-size:12.5px}
+.no{width:38px;height:38px;font-size:13px}.no:before{box-shadow:none;border-radius:8px;inset:4px}
+.s .pl{width:34px;height:34px;box-shadow:none}
+/* home */
+.hero{padding:6px 0 0}
+.hero h1{font-size:clamp(40px,12vw,64px);filter:none;text-shadow:none;margin:4px 0}
+.hero .en{font-size:11px;letter-spacing:.2em}.hero .sub{font-size:11px;opacity:.7}
+.vcard{margin:16px 0 14px;padding:22px 16px 20px}.vcard:before{inset:8px;border:1px solid rgba(229,168,0,.35);border-radius:14px}
+.vcard .vt{font-size:27px;line-height:2.2}
+.gbtn{box-shadow:none;padding:10px 22px;font-size:14px}
+.search{padding:4px 16px;margin-bottom:14px;border-radius:16px}
+.sect{font-size:17px;font-weight:800;margin:10px 4px 12px}
+/* reader */
+.rb,.x,.sm2,.chip{box-shadow:none;border-radius:12px}
+.sm2{padding:9px 14px;min-height:38px}
+.page{border-radius:20px;padding:24px 16px 28px;box-shadow:var(--shadow);border-color:rgba(255,255,255,.7)}
+.page:before{inset:7px;border:1px solid rgba(229,168,0,.30);border-radius:14px}
+.txt{line-height:2.3}
+.sh .b{font-size:28px;border-width:1px;background:none;border-color:rgba(229,168,0,.5)}
+.num{box-shadow:none;font-weight:700}
+.hint{font-size:12px;opacity:.75}
+/* dock */
+.dock{left:16px;right:16px;bottom:calc(10px + env(safe-area-inset-bottom));padding:6px;border-radius:24px;background:rgba(255,255,255,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.8);box-shadow:0 8px 28px rgba(15,45,90,.18)}
+.fd[data-theme=dark] .dock{background:rgba(10,20,42,.82);border-color:rgba(255,255,255,.10);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.dock button{padding:7px 2px;font-size:10.5px;font-weight:700;border-radius:18px;gap:2px}
+.dock svg{width:22px;height:22px}
+.dock button.on{transform:none;box-shadow:none;background:linear-gradient(135deg,#f6bf1a,#ffe58a)}
+.player{bottom:calc(78px + env(safe-area-inset-bottom));border-radius:20px;left:16px;right:16px}
+/* sheets */
+.sheet{border-radius:24px 24px 0 0}
+.sh1 b{font-size:17px}
+.tt button{border-color:var(--line)}
+.tb{font-size:17.5px;line-height:2}
+/* menu */
+.menu{gap:8px}
+.menu button{padding:12px 14px;border-radius:16px;font-size:15px;box-shadow:none;gap:12px;text-align:right}
+.menu button small{display:block;font-size:12px;font-weight:500;color:var(--mut);margin-top:2px}
+.mi{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#f6bf1a,#ffe58a);color:#2a1d04}
+.mi svg{width:20px;height:20px;fill:currentColor}
+/* adhkar / hadith */
+.dk{padding:16px;margin-bottom:12px}
+.dk .tx{font-size:25px;line-height:2.2}
+.dk .hx{font-size:21px}
+.cnt{width:64px;height:64px;font-size:22px;box-shadow:none}
+.srcl{font-size:12px}
+.gr span{background:rgba(229,168,0,.12);border-color:rgba(229,168,0,.35)}
+.foot{font-size:12px;opacity:.8;margin:22px 8px;line-height:1.8}
+.chips{padding:2px 0 12px}.chip{padding:8px 15px;font-size:13.5px;font-weight:700}
+.stats div,.pt .card{box-shadow:none}

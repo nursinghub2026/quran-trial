@@ -25,3 +25,13 @@
 @media(max-width:380px){.dock button{font-size:9.5px}}
 
 .hno{font-size:12px;font-weight:800;color:var(--gold2,#b8860b);margin-bottom:4px}.dk .hx{font-size:21px;line-height:2.2}.gr{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.gr span{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--glass);border:1px solid var(--cardbd);color:var(--dn)}.gr b{color:var(--gold2,#8a6400)}
+
+.iap{border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:8px;background:var(--glass)}
+.iat{font-weight:800;color:var(--dn);font-size:15px;line-height:1.7;margin-bottom:6px;min-height:26px}
+.iar{width:100%;direction:ltr;accent-color:#e5a800}
+.iat2{display:flex;justify-content:space-between;direction:ltr;font-size:12px;color:var(--mut)}
+.iac{display:flex;gap:10px;justify-content:center;margin:8px 0}
+.ial{max-height:190px;overflow:auto;display:grid;gap:4px}
+.ial button{text-align:right;border:0;background:transparent;color:var(--dn);font:inherit;font-size:14px;padding:8px 10px;border-radius:10px;cursor:pointer}
+.ial button.on{background:rgba(229,168,0,.2);font-weight:800}
+.sm2.gold{background:linear-gradient(135deg,#f6bf1a,#ffe58a);color:#2a1d04;border-color:transparent}
