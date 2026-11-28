@@ -1,6 +1,6 @@
 /* phase 1 add-ons: deeper tafsir, adhkar + cards, wird, prayer times, more menu */
 (function(){
-const CDN='https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/';
+const RAW='https://raw.githubusercontent.com/spa5k/tafsir_api/main/tafsir/';const CDN='https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/';
 const DATA_NOTE='. البيانات عبر مشروع tafsir_api (MIT) ومكتبة QUL';
 const G={ت:'تفسير',غ:'غريب القرآن',إ:'إعراب',ك:'معاني الكلمات'};
 const SRC={
@@ -23,7 +23,7 @@ const SRC={
 };
 let grp=L('sgrp','ت');
 const cc={};
-function fetchC(slug,n,i){const k=slug+'/'+n+'/'+i;return cc[k]||(cc[k]=fetch(CDN+k+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>j.text||(j.ayahs&&j.ayahs[0]&&j.ayahs[0].text)||'').catch(e=>{delete cc[k];throw e}))}
+function fetchC(slug,n,i){const k=slug+'/'+n+'/'+i;return cc[k]||(cc[k]=fetch(CDN+k+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>fetch(RAW+k+'.json').then(r=>{if(r.status==404)return {text:''};if(!r.ok)throw 0;return r.json()})).then(j=>j.text||(j.ayahs&&j.ayahs[0]&&j.ayahs[0].text)||'').catch(e=>{delete cc[k];throw e}))}
 function rows(){
  $('sTabs').className='';
  $('sTabs').innerHTML='<div class="tt g">'+Object.keys(G).map(g=>`<button data-g="${g}" class="${g==grp?'on':''}">${G[g]}</button>`).join('')+'</div><div class="tt src">'+Object.keys(SRC).filter(k=>SRC[k].g==grp).map(k=>`<button data-k="${k}" class="${k==stab?'on':''}">${SRC[k].n}</button>`).join('')+'</div>'}
