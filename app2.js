@@ -155,10 +155,10 @@ dock.innerHTML=`<button data-d="home" class="on">${I("M12 3 2 12h3v8h5v-5h4v5h5v
 <button data-d="adhkar">${I("M12 2l2.4 6.6L21 9l-5 4.4L17.5 20 12 16.5 6.5 20 8 13.4 3 9l6.6-.4z")}<span>الأذكار</span></button>
 <button data-d="wird">${I("M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14zM9.5 18.5 6.8 15.8l1.4-1.4 1.3 1.3 3.5-3.5 1.4 1.4z")}<span>الورد</span></button>
 <button data-d="more">${I("M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z")}<span>المزيد</span></button>`;
-const mm=document.createElement('div');mm.className='sheet';mm.id='msheet';mm.innerHTML='<div class="sh1"><b>المزيد</b><button class="x" id="mx">✕</button></div><div class="menu" style="padding:6px 16px calc(18px + env(safe-area-inset-bottom))"><button data-m="listen"><span style="font-size:22px">🎧</span><span>الاستماع للقرآن<small>قراء متعددون</small></span></button><button data-m="hadith"><span style="font-size:22px">📜</span><span>الأحاديث النبوية<small>الكتب الستة والموطأ والأربعون</small></span></button><button data-m="bm"><span style="font-size:22px">🔖</span><span>العلامات<small>الآيات المحفوظة</small></span></button><button data-m="pray"><span style="font-size:22px">🕌</span><span>مواقيت الصلاة والقبلة<small>الهيئة المصرية العامة للمساحة</small></span></button></div>';document.body.appendChild(mm);
+const mm=document.createElement('div');mm.className='sheet';mm.id='msheet';mm.innerHTML='<div class="sh1"><b>المزيد</b><button class="x" id="mx">✕</button></div><div class="menu" style="padding:6px 16px calc(18px + env(safe-area-inset-bottom))"><button data-m="listen"><span style="font-size:22px">🎧</span><span>الاستماع للقرآن<small>قراء متعددون</small></span></button><button data-m="qsearch"><span style="font-size:22px">🔎</span><span>البحث في القرآن<small>كل الآيات، بدون تشكيل</small></span></button><button data-m="qnav"><span style="font-size:22px">🧭</span><span>الأجزاء والأحزاب والصفحات<small>تنقّل في المصحف</small></span></button><button data-m="mem"><span style="font-size:22px">🧠</span><span>معين الحفظ<small>تكرار الآيات بصوت قارئ</small></span></button><button data-m="asma"><span style="font-size:22px">✨</span><span>أسماء الله الحسنى<small>٩٩ اسمًا</small></span></button><button data-m="tasbih"><span style="font-size:22px">📿</span><span>المسبحة<small>عدّاد التسبيح</small></span></button><button data-m="hijri"><span style="font-size:22px">🗓️</span><span>التقويم الهجري<small>والمناسبات</small></span></button><button data-m="hadith"><span style="font-size:22px">📜</span><span>الأحاديث النبوية<small>الكتب الستة والموطأ والأربعون</small></span></button><button data-m="bm"><span style="font-size:22px">🔖</span><span>العلامات<small>الآيات المحفوظة</small></span></button><button data-m="pray"><span style="font-size:22px">🕌</span><span>مواقيت الصلاة والقبلة<small>الهيئة المصرية العامة للمساحة</small></span></button></div>';document.body.appendChild(mm);
 const closeM=()=>{mm.classList.remove('on');$('shade').classList.remove('on')};
 $('mx').onclick=closeM;
-mm.onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;closeM();const m=b.dataset.m;if(m=='listen')$('player').classList.add('on');else if(m=='bm')home('bm');else if(m=='pray')pray();else if(m=='hadith')hadith()};
+mm.onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;closeM();const m=b.dataset.m;if(m=='listen')$('player').classList.add('on');else if(m=='bm')home('bm');else if(m=='pray')pray();else if(m=='hadith')hadith();else if(window[m]&&['qsearch','qnav','mem','asma','tasbih','hijri'].includes(m))window[m]()};
 dock.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset.d;
  if(d=='home')home();else if(d=='read'){hideX();const l=L('last',[1,1]);open_(l[0],l[1])}
  else if(d=='adhkar')showView('adhkar','adhkar');else if(d=='wird')wird();
@@ -167,7 +167,7 @@ $('shade').addEventListener('click',closeM);
 if(location.hash=='#adhkar')showView('adhkar','adhkar');
 
 /* ---------- hadith ---------- */
-const HSRC='مصدر النص: مجموعة hadith-api (github.com/fawazahmed0/hadith-api) عن موقع sunnah.com. الأبواب بترتيب الكتاب نفسه كما وردت في المصدر. عناوين الكتب بالعربية من AhmedBaset/hadith-json (عن sunnah.com). الدرجات منسوبة لأصحابها.';
+const HSRC='مصدر النص: مجموعة hadith-api (github.com/fawazahmed0/hadith-api) للكتب التسعة، وAhmedBaset/hadith-json لرياض الصالحين وبلوغ المرام والأدب المفرد والشمائل والمشكاة، كلاهما عن موقع sunnah.com. الأبواب بترتيب الكتاب نفسه كما وردت في المصدر. عناوين الكتب بالعربية من AhmedBaset/hadith-json (عن sunnah.com). الدرجات منسوبة لأصحابها.';
 let HB=null,HC=null,HL=[],hShown=0;
 function loadHD(){return window.HD?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='hadith/index.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 mk('hadith',`<div class="vh"><h2>الأحاديث النبوية</h2></div><div class="grid" id="hbk"><p style="padding:20px;color:var(--mut)">جارٍ التحميل...</p></div><div class="foot">${HSRC}</div>`);
@@ -196,4 +196,67 @@ document.addEventListener('click',e=>{const t=e.target;let x;
 $('hbq').oninput=hsc;$('hlq').oninput=()=>hrender(false);
 window.hadith=hadith;window.hbook=hbook;window.hsec=hsec;
 if(location.hash=='#hadith')hadith();
+
+/* ---------- batch 2: search, nav, asma, tasbih, hijri, memorize ---------- */
+const LS=(u)=>new Promise((ok,no)=>{if(document.querySelector('script[src="'+u+'"]'))return ok();const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+const SN=n=>Q[n-1].a;
+/* global search */
+mk('qsearch',`<div class="vh"><h2>البحث في القرآن</h2></div><div class="card search"><span>🔍</span><input id="qsi" placeholder="اكتب كلمة أو جزءًا من آية" autocomplete="off"></div><div id="qsr"></div><div class="foot">نص المصحف: Tanzil (رواية حفص، الرسم العثماني) · البحث يتجاهل التشكيل</div>`);
+function qs(){const q=normA($('qsi').value.trim());if(q.length<2){$('qsr').innerHTML='<p style="padding:20px;color:var(--mut)">اكتب حرفين على الأقل</p>';return}
+ const r=[];let tot=0;for(let n=1;n<=114;n++){const v=Q[n-1].v;for(let i=0;i<v.length;i++){if(normA(v[i]).includes(q)){tot++;if(r.length<60)r.push([n,i+1,v[i]])}}}
+ const hl=t=>t;$('qsr').innerHTML=`<p style="padding:6px 4px;color:var(--mut)">${AR(tot)} آية${tot>60?' (يظهر أول ٦٠)':''}</p>`+r.map(([n,i,t])=>`<div class="card sr" data-qn="${n}" data-qi="${i}"><div class="tx" style="font-family:'Scheherazade New',serif;font-size:24px;line-height:2.1">${t}</div><div class="srcl">سورة ${SN(n)} · آية ${AR(i)}</div></div>`).join('')}
+let qt;$('qsi').oninput=()=>{clearTimeout(qt);qt=setTimeout(qs,250)};
+/* navigation juz / hizb / page */
+mk('qnav',`<div class="vh"><h2>الأجزاء والأحزاب والصفحات</h2></div><div class="chips"><button class="chip gold" data-nv="juz">الأجزاء</button><button class="chip" data-nv="hizb">أرباع الحزب</button><button class="chip" data-nv="page">الصفحات</button></div><div class="grid" id="nvg"></div><div class="foot">التقسيم: مصحف المدينة النبوية (٦٠٤ صفحة، ٣٠ جزءًا، ٢٤٠ ربع حزب) · البيانات من api.alquran.cloud</div>`);
+let nvm='juz';
+function nv(m){nvm=m||nvm;document.querySelectorAll('[data-nv]').forEach(b=>b.classList.toggle('gold',b.dataset.nv==nvm));LS('nav.js').then(()=>{let L;
+ if(nvm=='juz')L=NAV.juz.map((r,i)=>['الجزء '+AR(i+1),r,i+1]);else if(nvm=='hizb')L=NAV.hizb.map((r,i)=>['الحزب '+AR(Math.floor(i/4)+1)+' · '+['','ربع','نصف','ثلاثة أرباع'][i%4]||'',r].map((x,j)=>j==0?(i%4==0?'بداية الحزب '+AR(i/4+1):['','الربع الأول','النصف','ثلاثة الأرباع'][i%4]+' من الحزب '+AR(Math.floor(i/4)+1)):x));else L=PG.map((r,i)=>['صفحة '+AR(i+1),r,i+1]);
+ $('nvg').innerHTML=L.map(([t,r,ix],j)=>`<div class="s card" data-go="${r[0]}:${r[1]}"><div class="no"><span>${AR(ix||j+1)}</span></div><div><div class="nm" style="font-size:18px;font-family:Cairo">${t}</div><div class="sb">${SN(r[0])} · آية ${AR(r[1])}</div></div></div>`).join('')})}
+/* asma */
+mk('asma',`<div class="vh"><h2>أسماء الله الحسنى</h2></div><div class="card search"><span>🔍</span><input id="asq" placeholder="ابحث بالاسم أو المعنى" autocomplete="off"></div><div class="grid" id="asg"></div><div class="foot">الأسماء التسعة والتسعون: بيانات Aladhan API (aladhan.com) · المعنى الإنجليزي كما ورد في المصدر · لا نضيف شرحًا من عندنا</div>`);
+function asma(){LS('asma.js').then(()=>{const q=normA($('asq').value.trim()).toLowerCase();$('asg').innerHTML=ASMA.filter(x=>!q||normA(x[1]).includes(q)||x[2].toLowerCase().includes(q)||x[3].toLowerCase().includes(q)).map(x=>`<div class="s card"><div class="no"><span>${AR(x[0])}</span></div><div><div class="nm" style="font-size:24px;font-family:'Scheherazade New',serif">${x[1]}</div><div class="sb" style="direction:ltr;text-align:right">${x[2]} · ${x[3]}</div></div></div>`).join('')})}
+$('asq').oninput=asma;
+/* tasbih */
+mk('tasbih',`<div class="vh"><h2>المسبحة</h2></div><div class="card" style="padding:18px;text-align:center"><div class="chips" id="tsc"></div><div id="tsx" style="font-family:'Scheherazade New',serif;font-size:30px;color:var(--dn);margin:6px 0"></div><button id="tsb" class="cnt" style="font-family:Cairo,sans-serif;width:190px;height:190px;border-radius:50%;font-size:56px;margin:8px auto;display:flex;align-items:center;justify-content:center;flex-direction:column"><span id="tsn">٠</span><small id="tst" style="font-size:14px"></small></button><div class="row" style="justify-content:center"><button class="sm2" id="tsr">تصفير</button><button class="sm2" id="tsg">الهدف: <b id="tsgv"></b></button></div><div style="margin-top:10px;color:var(--mut);font-size:13px">إجمالي اليوم: <b id="tsd">٠</b></div></div><div class="foot">صيغ التسبيح من حصن المسلم (د. سعيد القحطاني) · العدّاد للتذكير فقط، محفوظ على جهازك</div>`);
+const TS=[['سُبْحَانَ اللَّهِ',33],['الْحَمْدُ لِلَّهِ',33],['اللَّهُ أَكْبَرُ',34],['سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',100],['سُبْحَانَ اللَّهِ الْعَظِيمِ',100],['لَا إِلَهَ إِلَّا اللَّهُ',100],['أَسْتَغْفِرُ اللَّهَ',100],['لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ',100],['اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ',100]];
+let tsi=+(localStorage.getItem('sk_tsi')||0),tsn=0;const tday=()=>{const k='sk_tsd_'+new Date().toDateString();return +(localStorage.getItem(k)||0)};
+function tasbih(){showView('tasbih','more');tsr()}
+function tsr(){const t=TS[tsi];$('tsc').innerHTML=TS.map((x,i)=>`<button class="chip ${i==tsi?'gold':''}" data-ts="${i}">${x[0].replace(/[\u064B-\u0652]/g,'')}</button>`).join('');$('tsx').textContent=t[0];$('tsgv').textContent=AR(t[1]);$('tsn').textContent=String(tsn);$('tst').textContent='من '+AR(t[1]);$('tsd').textContent=AR(tday())}
+$('tsb').onclick=()=>{tsn++;const t=TS[tsi];if(navigator.vibrate)navigator.vibrate(tsn==t[1]?[40,40,40]:8);localStorage.setItem('sk_tsd_'+new Date().toDateString(),tday()+1);if(tsn>t[1])tsn=1;tsr()};
+$('tsr').onclick=()=>{tsn=0;tsr()};
+$('tsc').onclick=e=>{const b=e.target.closest('[data-ts]');if(!b)return;tsi=+b.dataset.ts;localStorage.setItem('sk_tsi',tsi);tsn=0;tsr()};
+/* hijri calendar */
+mk('hijri',`<div class="vh"><h2>التقويم الهجري</h2></div><div class="card" style="padding:14px"><div id="hjt" style="text-align:center;font-weight:900;font-size:20px;color:var(--dn)"></div><div id="hjd" style="text-align:center;color:var(--mut);margin-bottom:8px"></div><div class="field" style="justify-content:center"><button class="sm2" id="hjp">→ الشهر السابق</button><button class="sm2" id="hjn">الشهر التالي ←</button></div><div id="hjg" style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center"></div></div><div class="card" style="padding:14px;margin-top:10px" id="hjo"></div><div class="foot">التقويم: أم القرى (محرك التقويم في المتصفح). قد يختلف يوم الشهر عن الرؤية الرسمية في مصر بيومٍ واحد · المناسبات: بيانات Aladhan (specialDays)</div>`);
+const HF=new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura-nu-arab',{day:'numeric',month:'long',year:'numeric'}),HP=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'});
+const hp=d=>{const o={};HP.formatToParts(d).forEach(p=>o[p.type]=+p.value);return o};
+const OCC=[[1,1,'رأس السنة الهجرية'],[1,10,'يوم عاشوراء'],[3,12,'المولد النبوي (Mawlid al-Nabi)'],[7,27,'ليلة الإسراء والمعراج'],[8,15,'ليلة النصف من شعبان'],[9,1,'أول رمضان'],[9,27,'ليلة القدر (إحدى الليالي الوترية، منها ٢٧)'],[10,1,'عيد الفطر'],[12,9,'يوم عرفة'],[12,10,'عيد الأضحى']];
+let hjo=0;
+function hijri(){showView('hijri','more');hjr()}
+function hjr(){const now=new Date(),t=hp(now);let m=t.month+hjo,y=t.year;while(m>12){m-=12;y++}while(m<1){m+=12;y--}
+ let d=new Date(now);d.setDate(d.getDate()-(t.day-1));let g=0;while(g++<400){let q=hp(d);if(q.month==m&&q.year==y&&q.day==1)break;d.setDate(d.getDate()+(((y-q.year)*12+m-q.month)>0?1:-1)*Math.max(1,Math.abs(((y-q.year)*12+m-q.month))>1?20:1))}
+ const first=new Date(d);const days=[];let c=new Date(first);while(hp(c).month==m){days.push(new Date(c));c.setDate(c.getDate()+1)}
+ $('hjt').textContent=HF.formatToParts(first).filter(p=>p.type=='month'||p.type=='year').map(p=>p.value).join(' ');$('hjd').textContent='اليوم: '+HF.format(now)+' · '+now.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const wd=['أحد','إثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];let h=wd.map(x=>`<div style="font-size:11px;color:var(--mut)">${x}</div>`).join('');h+='<div></div>'.repeat(first.getDay());
+ h+=days.map(x=>{const o=hp(x),isT=x.toDateString()==now.toDateString(),oc=OCC.find(r=>r[0]==m&&r[1]==o.day);return `<div style="padding:8px 0;border-radius:10px;${isT?'background:linear-gradient(135deg,#f2b400,#ffe58a);color:#2a1d04;font-weight:900':oc?'outline:2px solid var(--gold2,#c99a00)':'background:var(--glass)'}"><div style="font-weight:800">${AR(o.day)}</div><div style="font-size:10px;color:${isT?'#2a1d04':'var(--mut)'}">${x.getDate()}</div></div>`}).join('');$('hjg').innerHTML=h;
+ $('hjo').innerHTML='<b>مناسبات هذا الشهر</b>'+(OCC.filter(r=>r[0]==m).map(r=>`<div style="padding:6px 0;border-top:1px dashed var(--line)">${AR(r[1])} ${new Intl.DateTimeFormat('ar-u-ca-islamic-umalqura',{month:'long'}).format(first)} · ${r[2]}</div>`).join('')||'<div style="color:var(--mut);padding-top:6px">لا مناسبات كبرى</div>')}
+$('hjp').onclick=()=>{hjo--;hjr()};$('hjn').onclick=()=>{hjo++;hjr()};
+/* memorization helper */
+mk('mem',`<div class="vh"><h2>معين الحفظ</h2></div><div class="card" style="padding:14px"><div class="field"><select id="mus"></select><select id="mur"><option value="ar.alafasy">مشاري العفاسي</option><option value="ar.husary">محمود خليل الحصري</option><option value="ar.minshawi">محمد صديق المنشاوي</option></select></div><div class="field"><label>من آية <input id="muf" type="number" min="1" value="1"></label><label>إلى آية <input id="mut" type="number" min="1" value="3"></label></div><div class="field"><label>تكرار كل آية <input id="mue" type="number" min="1" max="20" value="3"></label><label>تكرار المقطع <input id="mum" type="number" min="1" max="20" value="2"></label></div><div class="row"><button class="sm2 gold" id="mup">▶ ابدأ</button><button class="sm2" id="mus2">■ إيقاف</button><label style="margin-inline-start:auto"><input type="checkbox" id="muh"> إخفاء النص</label></div><div id="mus3" style="margin:8px 0;color:var(--mut)"></div><div id="mut2"></div></div><div class="foot">النص: Tanzil · الصوت: cdn.islamic.network (EveryAyah/Islamic Network) برواية حفص</div>`);
+$('mus').innerHTML=Q.map((s,i)=>`<option value="${i+1}">${AR(i+1)}. ${s.a}</option>`).join('');
+const gAyah=(n,i)=>{let g=0;for(let k=0;k<n-1;k++)g+=Q[k].v.length;return g+i};
+const mA=new Audio();let mRun=0;
+$('mus').onchange=()=>{$('muf').value=1;$('mut').value=Math.min(3,Q[$('mus').value-1].v.length)};
+function muShow(n,f,t,cur){$('mut2').innerHTML=Q[n-1].v.slice(f-1,t).map((v,k)=>`<div style="padding:6px 8px;border-radius:12px;margin:4px 0;${f+k==cur?'background:rgba(242,180,0,.28)':''}"><span style="font-family:'Scheherazade New',serif;font-size:26px;line-height:2;${$('muh').checked&&f+k!=cur?'filter:blur(8px)':''}">${v}</span> <small>﴿${AR(f+k)}﴾</small></div>`).join('')}
+async function muPlay(){const id=++mRun,n=+$('mus').value,len=Q[n-1].v.length;let f=Math.max(1,Math.min(len,+$('muf').value)),t=Math.max(f,Math.min(len,+$('mut').value)),e=+$('mue').value,m=+$('mum').value,r=$('mur').value;
+ for(let a=1;a<=m;a++)for(let i=f;i<=t;i++)for(let b=1;b<=e;b++){if(id!=mRun)return;muShow(n,f,t,i);$('mus3').textContent='آية '+AR(i)+' · مرة '+AR(b)+'/'+AR(e)+' · المقطع '+AR(a)+'/'+AR(m);mA.src='https://cdn.islamic.network/quran/audio/128/'+r+'/'+gAyah(n,i)+'.mp3';try{await mA.play()}catch(x){$('mus3').textContent='تعذر تشغيل الصوت';return}await new Promise(ok=>{mA.onended=ok;mA.onerror=ok})}
+ $('mus3').textContent='انتهى التكرار ✓'}
+$('mup').onclick=muPlay;$('mus2').onclick=()=>{mRun++;mA.pause();$('mus3').textContent='توقف'};$('muh').onchange=()=>muShow(+$('mus').value,+$('muf').value,+$('mut').value,0);
+/* routing */
+document.addEventListener('click',e=>{const t=e.target;let x;
+ if(x=t.closest('[data-qn]')){hideX();open_(+x.dataset.qn,+x.dataset.qi);return}
+ if(x=t.closest('[data-nv]')){nv(x.dataset.nv);return}
+ if(x=t.closest('#nvg [data-go]')){const [n,i]=x.dataset.go.split(':');hideX();open_(+n,+i);return}
+});
+window.qsearch=()=>{showView('qsearch','more');setTimeout(()=>$('qsi').focus(),50)};window.qnav=()=>{showView('qnav','more');nv('juz')};window.asma=()=>{showView('asma','more');asma()};window.tasbih=tasbih;window.hijri=hijri;window.mem=()=>{showView('mem','more')};
+const _hm={hash:'#',search:qsearch,nav:qnav,asma:asma,tasbih:tasbih,hijri:hijri,mem:window.mem};const hh=location.hash.slice(1);if(_hm[hh]&&hh!='hash')window[hh=='search'?'qsearch':hh=='nav'?'qnav':hh]();
 })();
